@@ -200,7 +200,7 @@ test.describe("apex heroes · actions", () => {
     await expect(sheet).toContainText("250 mg");
     /* An injectable's Log Taken opens the site log, which records the entry too. */
     await sheet.getByRole("button", { name: "Log Taken" }).click();
-    const siteLog = page.getByRole("dialog", { name: "Injection log" });
+    const siteLog = page.getByRole("dialog", { name: /^Site Log · / });
     await expect(siteLog).toBeVisible({ timeout: 60_000 });
     await siteLog.getByRole("button", { name: "Save Site Log" }).click();
     await expect(siteLog).toHaveCount(0);
