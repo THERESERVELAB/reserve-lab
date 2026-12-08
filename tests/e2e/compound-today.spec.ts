@@ -164,9 +164,9 @@ for (const vp of [
       const testSheet = page.getByRole("dialog", { name: "Testosterone Cypionate" });
       await expect(testSheet).toContainText("Site log needed.");
       await testSheet.getByRole("button", { name: "Add Site Log" }).click();
-      const siteLog = page.getByRole("dialog", { name: "Injection log" });
+      const siteLog = page.getByRole("dialog", { name: /^Site Log · / });
       await expect(siteLog).toBeVisible();
-      await siteLog.getByRole("button", { name: "Close site log" }).click();
+      await siteLog.getByRole("button", { name: "Cancel" }).click();
       await expect(siteLog).toHaveCount(0);
 
       /* Edit opens the editor. */

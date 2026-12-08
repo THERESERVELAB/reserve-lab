@@ -145,7 +145,7 @@ test("2 on / 1 off with two meal- and bed-anchored times: correct days, one set 
   /* Log the breakfast dose: an injectable opens the site log, which records that dose only. */
   await hghTiles(page).nth(0).click();
   await page.getByRole("dialog", { name: "Somatropin" }).getByRole("button", { name: "Log Taken" }).click();
-  const siteLog = page.getByRole("dialog", { name: "Injection log" });
+  const siteLog = page.getByRole("dialog", { name: /^Site Log · / });
   await expect(siteLog).toBeVisible();
   await siteLog.getByRole("button", { name: "Save Site Log" }).click();
   await expect(siteLog).toHaveCount(0);
