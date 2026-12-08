@@ -20,6 +20,8 @@ const serverEnvSchema = z.object({
   STRIPE_CORE_PRICE_ID: optionalString,
   STRIPE_PRO_PRICE_ID: optionalString,
   STRIPE_ELITE_PRICE_ID: optionalString,
+  /** One-time price for the Founding 500 membership ($54.99). */
+  STRIPE_FOUNDING_PRICE_ID: optionalString,
   OPENAI_API_KEY: optionalString,
   OPENAI_MODEL: optionalString,
   NEXT_PUBLIC_APP_URL: optionalUrl,
@@ -53,6 +55,7 @@ export const serverEnv = serverEnvSchema.parse({
   STRIPE_CORE_PRICE_ID: process.env.STRIPE_CORE_PRICE_ID,
   STRIPE_PRO_PRICE_ID: process.env.STRIPE_PRO_PRICE_ID,
   STRIPE_ELITE_PRICE_ID: process.env.STRIPE_ELITE_PRICE_ID,
+  STRIPE_FOUNDING_PRICE_ID: process.env.STRIPE_FOUNDING_PRICE_ID,
   OPENAI_API_KEY: process.env.OPENAI_API_KEY,
   OPENAI_MODEL: process.env.OPENAI_MODEL,
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,

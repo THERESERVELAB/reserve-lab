@@ -33,6 +33,44 @@ type TimestampedInsert = {
 export type Database = {
   public: {
     Tables: {
+      founding_memberships: Table<
+        {
+          id: string;
+          seat_number: number;
+          user_id: string | null;
+          email: string | null;
+          access_code: string;
+          stripe_event_id: string;
+          stripe_checkout_session_id: string;
+          stripe_payment_intent_id: string | null;
+          amount_total_cents: number;
+          currency: string;
+          status: "claimed" | "refunded" | "revoked";
+          utm_source: string | null;
+          utm_medium: string | null;
+          utm_campaign: string | null;
+          claimed_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          seat_number: number;
+          user_id?: string | null;
+          email?: string | null;
+          access_code?: string;
+          stripe_event_id: string;
+          stripe_checkout_session_id: string;
+          stripe_payment_intent_id?: string | null;
+          amount_total_cents: number;
+          currency?: string;
+          status?: "claimed" | "refunded" | "revoked";
+          utm_source?: string | null;
+          utm_medium?: string | null;
+          utm_campaign?: string | null;
+          claimed_at?: string;
+          updated_at?: string;
+        }
+      >;
       profiles: Table<
         {
           id: string;
@@ -1175,7 +1213,35 @@ export type Database = {
       >;
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      /** Mints a Founding 500 seat for a settled payment. Idempotent on the
+          Stripe event id; raises `founding_sold_out` once 500 are claimed. */
+      claim_founding_seat: {
+        Args: {
+          p_stripe_event_id: string;
+          p_stripe_checkout_session_id: string;
+          p_stripe_payment_intent_id: string | null;
+          p_amount_total_cents: number;
+          p_currency: string;
+          p_user_id: string | null;
+          p_email: string | null;
+          p_access_code: string;
+          p_utm_source?: string | null;
+          p_utm_medium?: string | null;
+          p_utm_campaign?: string | null;
+        };
+        Returns: {
+          seat_number: number;
+          already_claimed: boolean;
+          seats_remaining: number;
+        }[];
+      };
+      /** Remaining Founding 500 seats, derived from settled payments only. */
+      founding_seats_remaining: {
+        Args: Record<string, never>;
+        Returns: number;
+      };
+    };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };
